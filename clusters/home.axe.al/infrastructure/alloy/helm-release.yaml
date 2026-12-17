@@ -32,13 +32,12 @@ spec:
       securityContext:
         runAsUser: 473
         runAsGroup: 473
-        supplementalGroups:
-        - 4
-        - 999
     global:
       podSecurityContext:
         fsGroup: 473
         runAsNonRoot: true
+        supplementalGroups:
+        - 999
     configReloader:
       securityContext:
         runAsUser: 65534
