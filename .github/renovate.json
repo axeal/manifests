@@ -26,12 +26,18 @@
   },
   "packageRules": [
     {
-      "description": "Group non-major updates",
+      "description": "Group patch updates",
       "matchUpdateTypes": [
-        "minor",
         "patch"
       ],
-      "groupName": "non-major dependencies"
+      "groupName": "patch dependencies"
+    },
+    {
+      "description": "Keep minor updates separate",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": null
     },
     {
       "description": "Keep major updates separate",
