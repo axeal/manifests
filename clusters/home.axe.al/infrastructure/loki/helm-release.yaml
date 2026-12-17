@@ -11,7 +11,7 @@ spec:
       version: '21.2.3'
       sourceRef:
         kind: HelmRepository
-        name: grafana
+        name: grafana-community
         namespace: logging
       interval: 24h
   values:
