@@ -14,12 +14,12 @@
   "rangeStrategy": "bump",
   "flux": {
     "managerFilePatterns": [
-      "/\\.ya?ml$/"
+      "/^clusters\\/home\\.axe\\.al\\/.+\\.ya?ml$/"
     ]
   },
   "kubernetes": {
     "managerFilePatterns": [
-      "/^clusters/.+\\.ya?ml$/"
+      "/^clusters\\/home\\.axe\\.al\\/.+\\.ya?ml$/"
     ]
   },
   "packageRules": [
