@@ -51,7 +51,7 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: status.podIP
-          image: bloomberg/goldpinger:3.10.3
+          image: bloomberg/goldpinger:3.11.5
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
