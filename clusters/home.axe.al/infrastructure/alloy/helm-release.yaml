@@ -30,8 +30,18 @@ spec:
       mounts:
         varlog: true
       securityContext:
-        runAsUser: 0
-        runAsGroup: 0
+        runAsUser: 473
+        runAsGroup: 473
+        supplementalGroups:
+        - 999
+    global:
+      podSecurityContext:
+        fsGroup: 473
+        runAsNonRoot: true
+    configReloader:
+      securityContext:
+        runAsUser: 65534
+        runAsGroup: 65534
     rbac:
       create: true
     serviceMonitor:
