@@ -4,7 +4,9 @@
   "extends": [
     "config:recommended"
   ],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "timezone": "Europe/Berlin",
   "schedule": [
     "after 8pm every weekday",
