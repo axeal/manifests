@@ -33,6 +33,7 @@ spec:
         runAsUser: 473
         runAsGroup: 473
         supplementalGroups:
+        - 4
         - 999
     global:
       podSecurityContext:
