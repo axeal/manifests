@@ -12,7 +12,6 @@ data:
     loki.source.kubernetes "pods" {
       targets       = discovery.kubernetes.pods.targets
       forward_to    = [loki.write.local.receiver]
-      tail_from_end = true
     }
 
     loki.relabel "journal" {
