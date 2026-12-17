@@ -10,7 +10,7 @@ data:
     }
 
     loki.source.kubernetes "pods" {
-      targets       = discovery.kubernetes.pods.targets
+      targets       = discovery.kubelet.pods.targets
       forward_to    = [loki.write.local.receiver]
     }
 
