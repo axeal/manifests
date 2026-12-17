@@ -39,7 +39,7 @@ spec:
         - containerPort: 53
           name: dns
       - name: cloudflared
-        image: cloudflare/cloudflared:2025.8.1
+        image: cloudflare/cloudflared:2026.12.2
         env:
         - name: TUNNEL_DNS_PORT
           value: "5053"
