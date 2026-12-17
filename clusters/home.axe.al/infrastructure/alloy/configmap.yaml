@@ -6,7 +6,11 @@ metadata:
 data:
   config.alloy: |
     discovery.kubelet "pods" {
-
+      url = string.format("https://%s:%d", sys.env("K8S_HOST_IP"), 10250)
+      bearer_token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
+      tls_config {
+        ca_file = "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+      }
     }
 
     loki.source.kubernetes "pods" {

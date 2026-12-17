@@ -18,6 +18,11 @@ spec:
     controller:
       type: daemonset
     alloy:
+      extraEnv:
+        - name: K8S_HOST_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
       configMap:
         create: false
         name: alloy-config
