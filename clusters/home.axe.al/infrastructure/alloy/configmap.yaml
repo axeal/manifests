@@ -46,7 +46,7 @@ data:
 
       // Service name
       rule {
-        source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_name"]
+        source_labels = ["__meta_kubernetes_pod_label_app"]
         target_label  = "service_name"
       }
     }
