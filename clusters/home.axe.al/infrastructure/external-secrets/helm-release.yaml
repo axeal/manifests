@@ -19,4 +19,4 @@ spec:
       enabled: true
       deploymentAnnotations:
         reloader.stakater.com/auto: "true"
-    installCRDs: false
+    installCRDs: true
