@@ -20,3 +20,6 @@ spec:
       deploymentAnnotations:
         reloader.stakater.com/auto: "true"
     installCRDs: true
+    crds:
+      annotations:
+        helm.sh/resource-policy: keep
