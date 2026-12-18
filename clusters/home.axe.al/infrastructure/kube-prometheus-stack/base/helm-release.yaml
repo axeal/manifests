@@ -14,12 +14,10 @@ spec:
         name: prometheus
         namespace: monitoring
       interval: 24h
-  install:
-    skipCRDs: true
   values:
     crds:
       upgradeJob:
-        enabled: false
+        enabled: true
     prometheus-node-exporter:
       extraArgs:
           - --collector.textfile.directory=/host/root/var/lib/node_exporter/textfile_collector
