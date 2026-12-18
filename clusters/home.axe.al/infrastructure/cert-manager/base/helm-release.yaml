@@ -16,7 +16,7 @@ spec:
       interval: 24h
   values:
     crds:
-      enabled: false
+      enabled: true
     prometheus:
       enabled: true
       servicemonitor:
