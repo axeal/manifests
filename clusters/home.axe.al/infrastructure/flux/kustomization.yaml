@@ -6,7 +6,6 @@ resources:
 - helm-release.yaml
 - oci-repository.yaml
 - dashboards.yaml
-- podmonitors.yaml
 - ingress.yaml
 - receiver.yaml
 - webhook-token.yaml
