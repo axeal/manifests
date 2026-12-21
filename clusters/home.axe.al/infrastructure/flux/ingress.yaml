@@ -16,10 +16,17 @@ spec:
   - host: flux.axe.al
     http:
       paths:
+      - path: /hook/
+        pathType: Prefix
+        backend:
+          service:
+            name: webhook-receiver
+            port:
+              name: http
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: notification-controller-webhook
+            name: flux-operator
             port:
-              number: 80
+              name: http-web
