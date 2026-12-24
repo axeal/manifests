@@ -15,4 +15,4 @@ spec:
       kind: HelmRelease
       name: kube-prometheus-stack
       namespace: monitoring
-  timeout: 5m
+  timeout: 15m
