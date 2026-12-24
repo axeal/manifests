@@ -4,6 +4,7 @@ metadata:
   name: receiver
   namespace: flux-system
 spec:
+  ingressClassName: traefik
   tls:
   - hosts:
     - flux.axe.al
