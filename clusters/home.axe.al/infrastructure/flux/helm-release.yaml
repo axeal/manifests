@@ -18,3 +18,20 @@ spec:
       create: true
     reporting:
       interval: 30s
+  web:
+    ingress:
+      enabled: true
+      className: traefik
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-issuer
+        external-dns.kubernetes.io/target: 12406f4c-ecab-4674-a0ea-d4fb72f8f8e4.cfargotunnel.com
+        traefik.ingress.kubernetes.io/router.middlewares: traefik-oauth2-proxy@kubernetescrd
+      hosts:
+        - host: flux.axe.al
+          paths:
+            - path: /
+              pathType: Prefix
+      tls:
+        - hosts:
+            - flux.axe.al
+          secretName: flux-tls
