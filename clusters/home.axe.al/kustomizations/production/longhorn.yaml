@@ -15,4 +15,4 @@ spec:
       kind: HelmRelease
       name: longhorn
       namespace: longhorn-system
-  timeout: 5m
+  timeout: 15m
