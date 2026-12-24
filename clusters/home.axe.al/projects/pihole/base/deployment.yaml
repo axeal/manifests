@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: pihole
-        image: pihole/pihole:2026.11.0
+        image: pihole/pihole:2026.12.0
         env:
         - name: TZ
           value: "Europe/Berlin"
@@ -33,15 +33,21 @@ spec:
           value: "true"
         - name: FTLCONF_dns_listeningMode
           value: all
+        - name: FTLCONF_misc_dnsmasq_lines
+          value: "server=/axe.al/192.168.200.1"
         ports:
         - containerPort: 80
           name: web
         - containerPort: 53
           name: dns
-      - name: cloudflared
-        image: cloudflare/cloudflared:2026.12.2
-        env:
-        - name: TUNNEL_DNS_PORT
-          value: "5053"
+      - name: dnsproxy
+        image: adguard/dnsproxy:latest
         args:
-        - "proxy-dns"
+        - "-l"
+        - "127.0.0.1"
+        - "-p"
+        - "5053"
+        - "-u"
+        - "https://cloudflare-dns.com/dns-query"
+        - "-b"
+        - "1.1.1.1:53"
