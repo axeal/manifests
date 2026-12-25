@@ -1,7 +1,0 @@
-apiVersion:  networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: pihole
-  namespace: pihole
-  annotations:
-    external-dns.kubernetes.io/target: 12406f4c-ecab-4674-a0ea-d4fb72f8f8e4.cfargotunnel.com

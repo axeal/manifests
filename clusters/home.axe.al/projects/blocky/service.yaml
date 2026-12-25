@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: blocky
+  namespace: blocky
+  labels:
+    app.kubernetes.io/name: blocky
+  annotations:
+    lbipam.cilium.io/ips: 192.168.200.243
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: blocky
+  loadBalancerIP: 192.168.200.243
+  ports:
+    - name: dns-udp
+      port: 53
+      targetPort: dns-udp
+      protocol: UDP
+    - name: dns-tcp
+      port: 53
+      targetPort: dns-tcp
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: blocky-metrics
+  namespace: blocky
+  labels:
+    app.kubernetes.io/name: blocky
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: blocky
+  ports:
+    - name: metrics
+      port: 4000
+      targetPort: metrics
+      protocol: TCP

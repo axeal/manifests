@@ -1,0 +1,59 @@
+upstreams:
+  strategy: parallel_best
+  timeout: 2s
+  groups:
+    default:
+      - https:1.1.1.1/dns-query#cloudflare-dns.com
+      - https:1.0.0.1/dns-query#cloudflare-dns.com
+
+caching:
+  minTime: 0s
+  maxTime: 1h
+  cacheTimeNegative: 30m
+  prefetching: true
+  prefetchExpires: 2h
+  prefetchThreshold: 5
+
+conditional:
+  mapping:
+    axe.al: 192.168.200.1
+    200.168.192.in-addr.arpa: 192.168.200.1
+
+ports:
+  dns: 53
+  http: 4000
+
+prometheus:
+  enable: true
+  path: /metrics
+  enableClientLabel: true
+
+queryLog:
+  type: console
+  fields:
+    - clientIP
+    - clientName
+    - question
+    - responseAnswer
+    - responseReason
+    - duration
+
+log:
+  level: info
+  format: json
+  target: stdout
+  timestamp: true
+
+blocking:
+  denylists:
+    ads:
+      - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+      - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/popupads.txt
+    mixed:
+      - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.txt
+  clientGroupsBlock:
+    default:
+      - ads
+      - mixed
+  loading:
+    refreshPeriod: 24h
